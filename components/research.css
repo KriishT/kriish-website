@@ -1,0 +1,241 @@
+:root[data-research-theme]:not([data-paper]) {
+  --bg: color-mix(in srgb, #0a0a0b, #f1ede4 var(--research-mix));
+  --surface: color-mix(in srgb, #121214, #e6e2da var(--research-mix));
+}
+:root[data-research-theme="light"]:not([data-paper]) {
+  --ink: #141413;
+  --muted: #53524e;
+  --line: #14141338;
+  color-scheme: light;
+}
+:root[data-paper-transition][data-research-theme="dark"]:not([data-paper]) {
+  --ink: #fff;
+  --muted: #fff;
+}
+:root[data-paper-transition][data-research-theme="light"]:not([data-paper]) {
+  --ink: #080808;
+  --muted: #080808;
+}
+:root[data-section-motion] #research.paper {
+  color: var(--ink);
+  background: var(--bg);
+  --muted: inherit;
+  --line: inherit;
+}
+#research .test-preview {
+  align-items: start;
+}
+.reaction-instrument {
+  padding: clamp(16px, 2.2vw, 32px);
+  border: 1px solid currentColor;
+  min-width: 0;
+  position: relative;
+}
+.reaction-instrument:focus-visible,
+.dogathon-gallery .strip:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.reaction-rail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.reaction-targets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 16px;
+}
+.reaction-targets button {
+  display: grid;
+  place-content: center;
+  gap: 3px;
+  min-height: 75px;
+  border: 1px solid var(--line);
+  touch-action: manipulation;
+}
+.reaction-targets button:disabled {
+  cursor: default;
+}
+.reaction-targets button span {
+  font-family: var(--mono);
+  font-size: 30px;
+  line-height: 1;
+}
+.reaction-targets button small {
+  margin: 0;
+}
+.reaction-targets button[data-cue="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.reaction-status {
+  min-height: 3em;
+  font-size: 15px;
+  line-height: 1.45;
+  margin: 14px 0 6px;
+}
+.reaction-action {
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 14px;
+  border-radius: 3px;
+  padding: 8px 15px;
+}
+.reaction-chart {
+  margin-top: 22px;
+}
+.reaction-plot {
+  position: relative;
+  isolation: isolate;
+  margin-top: 6px;
+  height: 78px;
+  border-block: 1px solid var(--line);
+  background:
+    linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / 12.5% 100%,
+    linear-gradient(to top, var(--line) 1px, transparent 1px) 0 0 / 100% 50%;
+}
+.reaction-plot svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+.reaction-result {
+  display: flex;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  gap: 24px;
+  margin-top: 18px;
+}
+.reaction-result dt {
+  font: 500 0.67rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.reaction-result dd {
+  font: 500 clamp(21px, 2.2vw, 37px)/1.35 var(--sans);
+  letter-spacing: -0.045em;
+}
+.dogathon-gallery {
+  margin: 32px 0;
+}
+.dogathon-gallery .strip {
+  margin: 0;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 8px;
+  cursor: grab;
+  user-select: none;
+}
+.dogathon-gallery .strip[data-dragging] {
+  cursor: grabbing;
+}
+.dogathon-gallery .strip img {
+  height: clamp(260px, 35vw, 550px);
+  max-width: none;
+  pointer-events: none;
+}
+.strip-navigation {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 8px;
+}
+.strip-navigation button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 17px;
+}
+.strip-navigation button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+#dogathon .pipeline {
+  position: relative;
+  list-style: none;
+  padding: 0 0 0 24px;
+}
+#dogathon .pipeline::before,
+#dogathon .pipeline::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 18px;
+  bottom: 18px;
+  width: 1px;
+  background: var(--line);
+}
+#dogathon .pipeline::after {
+  background: var(--signal);
+  transform-origin: top;
+  transform: scaleY(var(--path-progress, 1));
+}
+#dogathon .pipeline li {
+  position: relative;
+  padding: 12px 0;
+}
+#dogathon .pipeline li::before {
+  content: "";
+  position: absolute;
+  left: -23px;
+  top: calc(50% - 4px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--ink);
+  z-index: 1;
+}
+#building .build-grid article:first-child {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background-image: none;
+}
+.archaeology-contours {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  right: -6%;
+  top: -8%;
+  width: 120%;
+  height: 70%;
+  color: var(--muted);
+  opacity: 0.28;
+  mask-image: linear-gradient(180deg, #000, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-still]) #experience details {
+    interpolate-size: allow-keywords;
+  }
+  :root:not([data-still]) #experience details::details-content {
+    height: 0;
+    overflow: hidden;
+    transition:
+      height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      content-visibility 0.3s allow-discrete;
+  }
+  :root:not([data-still]) #experience details[open]::details-content {
+    height: auto;
+  }
+  @supports (animation-timeline: view()) {
+    :root:not([data-still]) .archaeology-contours {
+      animation: survey-drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes survey-drift {
+  from {
+    transform: translate3d(-4%, -4%, 0) rotate(-4deg);
+  }
+  to {
+    transform: translate3d(3%, 8%, 0) rotate(3deg);
+  }
+}

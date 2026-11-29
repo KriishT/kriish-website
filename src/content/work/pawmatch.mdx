@@ -1,0 +1,43 @@
+---
+title: PawMatch
+summary: "A pet adoption app that turns shelter data into trustworthy profiles and books real meetups. We built it in one day and placed third at Dogathon SF."
+role: Dogathon SF team
+when: August 22, 2026
+team: Kriish Tiwari and Abhi
+stack: [Next.js, TypeScript, Tailwind CSS v4, Framer Motion, Arcade.dev, OpenAI, Vercel]
+links:
+  - { label: Live demo, href: "https://pawmatch-lemon.vercel.app" }
+  - { label: Shelter console, href: "https://pawmatch-lemon.vercel.app/shelter" }
+  - { label: GitHub, href: "https://github.com/abhinxx/pawmatch" }
+  - { label: AI Valley project, href: "https://www.aivalley.io/events/ai-valley-x-pet-zen-dog-a-thon/projects/831917c9-f6e9-46ec-82a3-3a28c42ad122" }
+---
+
+import { PawMatchViews, ShelterView } from "../../../components/PawMatchViews";
+
+## The problem
+
+Shelters export their PetPoint records in monthly batches. Listings can go stale while adopters look for pets on Instagram. We wanted an adopter to go all the way from finding a trustworthy profile to arranging a visit.
+
+## What we built
+
+Abhi and I built a mobile-first adopter app and a desktop Shelter OS console at Dogathon SF, hosted by AI Valley and PetZen at The House by Edge & Node in San Francisco.
+
+## A trust score before publishing
+
+We mapped 23 PetPoint export columns to a clean schema, flagged problematic fields and assigned every record a 0–100 trust score. That score gates publishing. An AI profile writer turns shelter shorthand into a pet bio.
+
+## From swipe to visit
+
+The swipe deck explains compatibility. After matching, an adopter can chat with the pet’s AI persona and choose a meetup time. An Arcade.dev agent books the visit on Google Calendar and confirms it via Gmail.
+
+<PawMatchViews />
+
+## The shelter side
+
+Staff see live KPIs, the pet roster and the application pipeline in one console. An agent prioritises applications. Every external call has a demo-mode fallback.
+
+<ShelterView />
+
+## Outcome
+
+We placed **third** at Dogathon SF. Around 300 builders attended, including senior engineers from Google, Anthropic, YC companies and beyond. Vet techs and shelter volunteers were there too. We built for Arcade.dev’s “Best Agent That Actually Does the Work” challenge.
