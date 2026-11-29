@@ -20,7 +20,10 @@
 .nameplate h1[data-field-active] {
   background: none;
 }
-.metric[data-field-active] > .metric-type {
+[data-receipt-particles] {
+  position: relative;
+}
+[data-receipt-particles][data-field-active] > [data-particle-copy] {
   opacity: 0;
 }
 .proof-heading {

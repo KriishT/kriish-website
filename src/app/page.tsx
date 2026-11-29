@@ -4,6 +4,7 @@ import studioWebsite from "@/src/assets/work/studio23-site.png";
 import { headings, copy } from "@/content/site";
 import { WorkIndex } from "@/components/WorkIndex";
 import { ProjectMedia } from "@/components/ProjectMedia";
+import { ReceiptParticles } from "@/components/ReceiptParticles";
 import {
   identity,
   supportingRoles,
@@ -173,8 +174,17 @@ export default function Home() {
         </div>
       </section>
       <section className="wrap section" id="proof">
+        <ReceiptParticles />
         <div className="proof-heading">
-          <Heading {...headings.proof} />
+          <p className="eyebrow">
+            <i />
+            <span data-receipt-particles>
+              <span data-particle-copy>{headings.proof.label}</span>
+            </span>
+          </p>
+          <h2 data-receipt-particles>
+            <span data-particle-copy>{headings.proof.title}</span>
+          </h2>
           <div
             data-field="ambient"
             className="field-ambient"
@@ -185,13 +195,17 @@ export default function Home() {
           {[work[0], work[2], work[1], work[3]].map((w) => (
             <Link className={"receipt " + w.slug} key={w.slug} href={w.href}>
               <div className="card-top mono">
-                {w.name}
+                <span data-receipt-particles>
+                  <span data-particle-copy>{w.name}</span>
+                </span>
                 <span>↗</span>
               </div>
-              <div className="metric" data-field="number" data-label={w.proof}>
-                <span className="metric-type">{w.proof}</span>
+              <div className="metric" data-receipt-particles>
+                <span data-particle-copy>{w.proof}</span>
               </div>
-              <h3>{w.caption}</h3>
+              <h3 data-receipt-particles>
+                <span data-particle-copy>{w.caption}</span>
+              </h3>
               <p>
                 {w.detail} {w.slug === "impairmate" ? statusLabel() + "." : ""}
               </p>

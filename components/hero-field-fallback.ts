@@ -1,6 +1,9 @@
 type Dot = { x: number; y: number; travel: number };
 
-export function mountHeroFallback(heading: HTMLElement) {
+export function mountHeroFallback(
+  heading: HTMLElement,
+  onSettled?: () => void,
+) {
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d");
   const mask = document.createElement("canvas");
@@ -10,9 +13,9 @@ export function mountHeroFallback(heading: HTMLElement) {
   canvas.className = "signal-canvas";
   canvas.dataset.renderer = "canvas2d";
   canvas.setAttribute("aria-hidden", "true");
-  const label = heading.textContent ?? "";
+  const labelElement = heading.querySelector("[data-particle-copy]") ?? heading;
+  const label = labelElement.textContent ?? "";
   heading.append(canvas);
-  heading.dataset.fieldActive = "true";
   const dots: Dot[] = [];
   let width = 0,
     height = 0,
@@ -49,7 +52,9 @@ export function mountHeroFallback(heading: HTMLElement) {
       );
       context!.fill();
     }
+    if (dots.length) heading.dataset.fieldActive = "true";
     if (force > 0.01) frame = requestAnimationFrame(paint);
+    else if (onSettled && cursorX !== -200) onSettled();
   }
 
   function resize() {
@@ -67,9 +72,45 @@ export function mountHeroFallback(heading: HTMLElement) {
     text!.letterSpacing =
       style.letterSpacing === "normal" ? "0px" : style.letterSpacing;
     text!.textBaseline = "middle";
-    text!.fillText(label, 0, height / 2, width);
+    if (onSettled && labelElement.firstChild instanceof Text) {
+      const node = labelElement.firstChild;
+      const range = document.createRange();
+      let line = "";
+      let lineTop = 0,
+        lineHeight = 0,
+        lineLeft = 0;
+      for (let i = 0; i < node.length; i++) {
+        range.setStart(node, i);
+        range.setEnd(node, i + 1);
+        const rect = range.getBoundingClientRect();
+        if (line && rect.top !== lineTop) {
+          text!.fillText(
+            line,
+            lineLeft - bounds.left,
+            lineTop - bounds.top + lineHeight / 2,
+          );
+          line = "";
+        }
+        if (!line) {
+          lineTop = rect.top;
+          lineLeft = rect.left;
+          lineHeight = rect.height;
+        }
+        line += node.data[i];
+      }
+      if (line)
+        text!.fillText(
+          line,
+          lineLeft - bounds.left,
+          lineTop - bounds.top + lineHeight / 2,
+        );
+    } else {
+      text!.fillText(label, 0, height / 2, width);
+    }
     const pixels = text!.getImageData(0, 0, width, height).data;
-    spacing = Math.max(3, Math.round(width / 180));
+    spacing = onSettled
+      ? Math.max(2, Math.round(parseFloat(style.fontSize) / 19))
+      : Math.max(3, Math.round(width / 180));
     dots.length = 0;
     for (let y = 1; y < height; y += spacing)
       for (let x = 1; x < width; x += spacing)
@@ -83,9 +124,17 @@ export function mountHeroFallback(heading: HTMLElement) {
   function move(event: PointerEvent) {
     if (event.pointerType === "touch" && event.type !== "pointerdown") return;
     const bounds = heading.getBoundingClientRect();
-    cursorX = event.clientX - bounds.left;
-    cursorY = event.clientY - bounds.top;
-    force = event.type === "pointerdown" ? 1.2 : 0.85;
+    pulse(
+      event.clientX - bounds.left,
+      event.clientY - bounds.top,
+      event.type === "pointerdown" ? 1.2 : 0.85,
+    );
+  }
+
+  function pulse(x: number, y: number, strength: number) {
+    cursorX = x;
+    cursorY = y;
+    force = strength;
     previous = performance.now();
     if (!frame) frame = requestAnimationFrame(paint);
   }
@@ -95,6 +144,15 @@ export function mountHeroFallback(heading: HTMLElement) {
   heading.addEventListener("pointermove", move);
   heading.addEventListener("pointerdown", move);
   resize();
+  if (onSettled) {
+    const bounds = heading.getBoundingClientRect();
+    const copyBounds = labelElement.getBoundingClientRect();
+    pulse(
+      copyBounds.left - bounds.left + copyBounds.width * 0.46,
+      height * 0.55,
+      1,
+    );
+  }
   return () => {
     observer.disconnect();
     cancelAnimationFrame(frame);

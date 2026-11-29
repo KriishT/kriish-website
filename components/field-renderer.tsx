@@ -278,12 +278,9 @@ export async function mountField(
   hosts.forEach((h) => resize.observe(h));
   function select(e: Event) {
     const el = e.target instanceof Element ? e.target : null;
-    interactive =
-      el?.closest(".receipt")?.querySelector<Host>("[data-field=number]") ||
-      null;
     const link = el?.closest("#contact [data-glyph],#contact .copy");
     glyph = link?.getAttribute("data-glyph") || (link ? "@" : "");
-    if (link) interactive = contact;
+    interactive = link ? contact : null;
     update();
   }
   function release(e: Event) {
